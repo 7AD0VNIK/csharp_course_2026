@@ -72,24 +72,23 @@ public class UserTests
     [TestCase("+791312345678")]
     [TestCase("+89131234567")]
     [TestCase("+7913123456a")]
-    public void InvalidPhone_PreservesPreviousPhone(string? phone)
+    public void InvalidPhone_ThrowsExceptionAndPreservesPreviousPhone(string? phone)
     {
         var user = CreateUser();
         var previousPhone = user.Phone;
 
-        user.Phone = phone!;
+        Assert.That(() => user.Phone = phone!, Throws.TypeOf<ArgumentException>());
 
         Assert.That(user.Phone, Is.EqualTo(previousPhone));
     }
 
     [Test]
-    public void ConstructorWithInvalidPhone_LeavesPhoneEmpty()
+    public void Constructor_WithInvalidPhone_ThrowsException()
     {
-        var user = new User(
+        Assert.That(() => new User(
             "klim", "hash", "Клим", "Садов",
-            "123456789012", "ошибка");
-
-        Assert.That(user.Phone, Is.Empty);
+            "123456789012", "ошибка"),
+            Throws.TypeOf<ArgumentException>());
     }
 
     private static User CreateUser()

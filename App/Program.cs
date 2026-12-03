@@ -13,7 +13,14 @@ public static class Program
         user.Phone = "+79991234567";
         Console.WriteLine(user.Phone);
 
-        user.Phone = "ошибка";
+        try
+        {
+            user.Phone = "ошибка";
+        }
+        catch (ArgumentException exception)
+        {
+            Console.WriteLine(exception.Message);
+        }
         Console.WriteLine(user.Phone);
         
         var secondUser = new Lab3.User
@@ -46,7 +53,14 @@ public static class Program
 
         foreach (var invalidPhone in invalidPhones)
         {
-            user.Phone = invalidPhone;
+            try
+            {
+                user.Phone = invalidPhone;
+            }
+            catch (ArgumentException exception)
+            {
+                Console.WriteLine(exception.Message);
+            }
             Console.WriteLine(user.Phone == savedPhone);
         }
     }
