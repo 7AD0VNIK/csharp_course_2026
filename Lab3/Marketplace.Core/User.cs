@@ -15,7 +15,11 @@ public class User
     public string Phone
     {
         get => phone;
-        set => TryUpdatePhone(value);
+        set
+        {
+            if (!TryUpdatePhone(value))
+                throw new ArgumentException("Некорректный номер телефона.", nameof(value));
+        }
     }
 
     public User()

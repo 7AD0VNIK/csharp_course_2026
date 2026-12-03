@@ -12,6 +12,15 @@ public static class Program
 
         Console.WriteLine(user.GetUserFullName());
 
+        try
+        {
+            user.Phone = "ошибка";
+        }
+        catch (ArgumentException exception)
+        {
+            Console.WriteLine(exception.Message);
+        }
+
         var headphones = new Product("Наушники", 1000m, ProductCategory.Electronics);
         var shirt = new Product("Футболка", 2000m, ProductCategory.Clothing);
         var bread = new Product("Хлеб", 100m, ProductCategory.Food);
