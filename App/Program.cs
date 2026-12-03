@@ -10,7 +10,7 @@ public static class Program
 
         Console.WriteLine(first.GetUserFullName());
         Console.WriteLine(second.GetUserFullName());
-        Console.WriteLine(first.TryUpdatePhone("123"));      
+        Console.WriteLine(first.TryUpdatePhone("123") ? "Телефон изменён." : "Не удалось изменить телефон.");
         Console.WriteLine(first.TryUpdatePhone("+79991234567")); 
     }
 }

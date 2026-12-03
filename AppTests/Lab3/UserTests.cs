@@ -11,7 +11,6 @@ public class UserTests
 
         Assert.That(user.GetUserFullName(), Is.EqualTo("Клим Садов"));
     }
-    
     [TestCase("+78931319254", true)]
     [TestCase("123", false)]
     [TestCase("", false)]
@@ -29,10 +28,26 @@ public class UserTests
         Assert.That(result, Is.EqualTo(expected));
     }
 
+    [TestCase(null)]
+    [TestCase("")]
+    [TestCase("ошибка")]
+    public void Constructor_WithInvalidPhone_ThrowsException(string? phone)
+    {
+        Assert.That(
+            () => new User(
+                "klim",
+                "123",
+                "Клим",
+                "Садов",
+                "123456789012",
+                phone!),
+            Throws.TypeOf<ArgumentException>());
+    }
+
     private static User CreateUser()
     {
         return new User(
-            "klim", 
+            "klim",
             "123",
             "Клим",
             "Садов",

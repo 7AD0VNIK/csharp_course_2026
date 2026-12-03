@@ -22,7 +22,8 @@ public class User
         id = Guid.NewGuid();
         registerDate = DateTime.Now;
         
-        TryUpdatePhone(phone);
+        if (!TryUpdatePhone(phone))
+            throw new ArgumentException("Некорректный номер телефона.", nameof(phone));
     }
 
     public string GetUserFullName() => $"{name} {surname}";
