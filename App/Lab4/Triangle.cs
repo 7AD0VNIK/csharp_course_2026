@@ -8,14 +8,18 @@ public class Triangle : IGeometry
 
     public int VertexCount => 3;
 
-    public Triangle(
-        I2DVertex first, 
-        I2DVertex second, 
-        I2DVertex third)
+    public Triangle(I2DVertex first, I2DVertex second, I2DVertex third)
     {
+        ArgumentNullException.ThrowIfNull(first);
+        ArgumentNullException.ThrowIfNull(second);
+        ArgumentNullException.ThrowIfNull(third);
+        
         this.first = first;
         this.second = second;
         this.third = third;
+        
+        if (CalculateArea() == 0)
+            throw new ArgumentException("Вершины должны образовывать треугольник");
     }
 
     public double CalculateArea()

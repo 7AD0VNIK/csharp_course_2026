@@ -6,7 +6,6 @@ public class SquareTests
 {
     [TestCase(3, 9)]
     [TestCase(2.5, 6.25)]
-    [TestCase(0, 0)]
     public void CalculateArea_WithSide_ReturnsSideSquared(
         double side,
         double expectedArea)
@@ -21,5 +20,12 @@ public class SquareTests
 
             Assert.That(square.VertexCount, Is.EqualTo(4));
         });
+    }
+
+    [TestCase(0)]
+    [TestCase(-1)]
+    public void Constructor_WithNonPositiveSide_ThrowsException(double side)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Square(side));
     }
 }
