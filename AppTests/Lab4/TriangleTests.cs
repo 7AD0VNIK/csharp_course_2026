@@ -41,6 +41,6 @@ public class TriangleTests
     public void Constructor_WithNullVertex_ThrowsException()
     {
         Assert.Throws<ArgumentNullException>(() =>
-            new Triangle(null!, new Vertex(4, 0), new Vertex(0, 3)));
+            new Triangle(null, new Vertex(4, 0), new Vertex(0, 3)));
     }
 }

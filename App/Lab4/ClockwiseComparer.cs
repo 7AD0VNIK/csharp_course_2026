@@ -10,7 +10,7 @@ public class ClockwiseComparer : IComparer<I2DVertex>
         this.center = new Vertex(center.X, center.Y);
     }
 
-    public int Compare(I2DVertex? first, I2DVertex? second)
+    public int Compare(I2DVertex first, I2DVertex second)
     {
         if (first is null)
             return second is null ? 0 : -1;
