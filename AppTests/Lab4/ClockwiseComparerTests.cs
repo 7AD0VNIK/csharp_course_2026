@@ -20,7 +20,7 @@ public class ClockwiseComparerTests
             right
         };
 
-        points.Sort(new ClockwiseComparer());
+        points.Sort(new ClockwiseComparer(new Vertex(0, 0)));
 
         Assert.That(
             points,
@@ -31,7 +31,7 @@ public class ClockwiseComparerTests
     public void Compare_WithSamePoint_ReturnsZero()
     {
         var point = new Vertex(1, 2);
-        var comparer = new ClockwiseComparer();
+        var comparer = new ClockwiseComparer(new Vertex(0, 0));
 
         Assert.That(comparer.Compare(point, point), Is.Zero);
     }
@@ -52,7 +52,7 @@ public class ClockwiseComparerTests
             right
         };
 
-        points.Sort(new ClockwiseComparer(2, 3));
+        points.Sort(new ClockwiseComparer(new Vertex(2, 3)));
 
         Assert.That(
             points,

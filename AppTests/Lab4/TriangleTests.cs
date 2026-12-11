@@ -6,7 +6,6 @@ public class TriangleTests
 {
     [TestCase(0, 0, 4, 0, 0, 3, 6)]
     [TestCase(0, 0, 0, 3, 4, 0, 6)]
-    [TestCase(1, 1, 2, 2, 3, 3, 0)]
     public void CalculateArea_WithVertices_ReturnsExpectedArea(
         double firstX,
         double firstY,
@@ -29,5 +28,19 @@ public class TriangleTests
 
             Assert.That(triangle.VertexCount, Is.EqualTo(3));
         });
+    }
+
+    [Test]
+    public void Constructor_WithCollinearVertices_ThrowsException()
+    {
+        Assert.Throws<ArgumentException>(() =>
+            new Triangle(new Vertex(1, 1), new Vertex(2, 2), new Vertex(3, 3)));
+    }
+
+    [Test]
+    public void Constructor_WithNullVertex_ThrowsException()
+    {
+        Assert.Throws<ArgumentNullException>(() =>
+            new Triangle(null!, new Vertex(4, 0), new Vertex(0, 3)));
     }
 }
