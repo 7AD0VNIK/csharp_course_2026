@@ -2,33 +2,51 @@
 
 public class User
 {
-    private readonly Guid id;
-    private readonly DateTime registerDate;
-    private string login;
-    private string password;
-    private string name;
-    private string surname;
-    private string inn;
     private string phone = string.Empty;
 
-    public User(string login, string password, string name, string surname, string inn, string phone)
+    public Guid Id { get; init; }
+    public DateTime RegisterDate { get; init; }
+    public string Login { get; set; } = string.Empty;
+    public string PasswordHash { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
+    public string Surname { get; set; } = string.Empty;
+    public string Inn { get; set; } = string.Empty;
+
+    public string Phone
     {
-        this.login = login;
-        this.password = password;
-        this.name = name;
-        this.surname = surname;
-        this.inn = inn;
-        
-        id = Guid.NewGuid();
-        registerDate = DateTime.Now;
-        
-        if (!TryUpdatePhone(phone))
-            throw new ArgumentException("Некорректный номер телефона.", nameof(phone));
+        get => phone;
+        set
+        {
+            if (!TryUpdatePhone(value))
+                throw new ArgumentException("Некорректный номер телефона.", nameof(value));
+        }
     }
 
-    public string GetUserFullName() => $"{name} {surname}";
-    
-    public bool TryUpdatePhone(string phone)
+    public User()
+    {
+        Id = Guid.NewGuid();
+        RegisterDate = DateTime.Now;
+    }
+
+    public User(
+        string login, 
+        string passwordHash, 
+        string name,
+        string surname, 
+        string inn, 
+        string phone) : this()
+    {
+        Login = login;
+        PasswordHash = passwordHash;
+        Name = name;
+        Surname = surname;
+        Inn = inn;
+        Phone = phone;
+    }
+
+    public string GetUserFullName() => $"{Name} {Surname}";
+
+    private bool TryUpdatePhone(string phone)
     {
         if (!IsPhoneValid(phone))
         {
