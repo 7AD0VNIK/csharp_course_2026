@@ -52,7 +52,6 @@ public class User
         {
             return false;
         }
-
         this.phone = phone;
         return true;
     }
@@ -60,14 +59,18 @@ public class User
     private static bool IsPhoneValid(string phone)
     {
         if (phone == null || phone.Length != 12 || !phone.StartsWith("+7"))
-            return false;
-
-        for (var i = 2; i < phone.Length; i++)
         {
-            if (!char.IsDigit(phone[i]))
-                return false;
+            return false;
         }
 
+        for (int i = 2; i < phone.Length; i++)
+        {
+            if (!char.IsDigit(phone[i]))
+            {
+                return false;
+            }
+        }
+        
         return true;
     }
 }
